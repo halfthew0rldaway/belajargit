@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Base HTML template (responsive, accessible)" />
+
+    <title>Base HTML Template</title>
+
+    <!-- Poppins font (optional) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon (replace with your file) -->
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Minimal styles & CSS variables for a dark-red theme -->
+    <style>
+      :root{
+        --bg: #0b0b0b;
+        --card: #121212;
+        --text: #e8e6e3;
+        --muted: #bdb6b0;
+        --accent: #b91c1c; /* dark red */
+        --radius: 10px;
+        font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%;margin:0;background:var(--bg);color:var(--text);}
+      a{color:inherit}
+      .container{max-width:1100px;margin:0 auto;padding:24px}
+
+      header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+      .brand{display:flex;align-items:center;gap:12px}
+      .logo{width:40px;height:40px;border-radius:8px;background:var(--accent)}
+      nav a{margin-left:12px;text-decoration:none;padding:8px;border-radius:8px}
+      nav a:hover{background:rgba(255,255,255,0.03)}
+
+      main{margin-top:20px}
+      .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+
+      footer{margin-top:36px;padding:18px 0;color:var(--muted);font-size:14px;text-align:center}
+
+      /* responsive */
+      @media (max-width:640px){
+        header{flex-direction:column;align-items:flex-start}
+        nav a{margin-left:0;margin-right:8px}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div style="font-weight:600">Project Name</div>
+            <div style="font-size:12px;color:var(--muted)">Simple base template</div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary">
+          <a href="#">Home</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="card" id="hero">
+          <h1 style="margin-top:0">Hello — this is your base HTML</h1>
+          <p style="color:var(--muted)">Responsive, accessible starting point. Replace text, add your assets, or plug in a framework like Tailwind / Bootstrap.</p>
+        </section>
+
+        <section class="card" style="margin-top:18px">
+          <h2>Quick structure</h2>
+          <p style="color:var(--muted)">Use semantic elements &ndash; header, main, nav, section, article, footer. Keep styles in a separate CSS file for larger projects.</p>
+        </section>
+      </main>
+
+      <footer>
+        © <span id="year"></span> Your Name · Built with a minimal base template
+      </footer>
+    </div>
+
+    <script>
+      // small helpers
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Example: keyboard-accessible skip link (you can add this to the top of body if desired)
+    </script>
+  </body>
+</html>
